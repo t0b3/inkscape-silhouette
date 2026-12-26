@@ -31,8 +31,11 @@ read answer
 if [ "$answer" != "n" ]
 then
   mkdir -p out
+  python3 ./add_pyusb.py $name || { echo "Error: could not add pyusb"; exit 1; }
   zip -r out/$name-winpackage_$VERSION.zip $name --exclude \*.pyc \*__pycache__\*
   zip -j out/$name-winpackage_$VERSION.zip win/*
+  # The Linux packages use the distribution's pyusb.
+  rm -rf $name/silhouette/pyusb
 fi
 
 

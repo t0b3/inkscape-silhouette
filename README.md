@@ -209,6 +209,9 @@ To later undo:
   (for your user only), or to `C:\Program Files\Inkscape\share\inkscape\extensions` (for all users)
 * Restart inkscape
 
+Use this zip file, not GitHub's "Source code" downloads. Only this zip includes `pyusb`, which the extension needs
+and Inkscape's Python does not have. For a git clone, see [CONTRIBUTING](./CONTRIBUTING.md#python-packages-in-the-windows-package).
+
 "Send to Silhouette" now works with the Python that comes with Inkscape. You do not need to install any Python
 packages, but you must untick "Preview", because Inkscape's Python does not include `matplotlib`.
 
@@ -273,6 +276,13 @@ The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silho
 
 ## Troubleshooting
 
+If you see `No module named 'usb'`, the Python that Inkscape uses has no `pyusb`:
+
+* Windows: install the extension from the `inkscape-silhouette-winpackage_*.zip` file, which includes it. See [Windows](#windows).
+* Other systems: install the usb package from the [installation steps](#installation) for your system.
+
+To check the USB connection, run these commands with the Python that Inkscape uses:
+
 ```python
 >>> import usb.core
 >>> usb.core.find()
@@ -280,15 +290,16 @@ The complete BLE flow has been verified with Inkscape 1.4.4 on macOS and a Silho
 >>>
 ```
 
-If this reports `no usb.core.Device` to you, please help troubleshoot.
+On Windows with Inkscape's own Python (`C:\Program Files\Inkscape\bin\python.exe`), first add the `pyusb` that comes with
+the extension. If you installed the extension for all users, use that folder instead. Up to version 1.30.0, the last
+folder is called `pyusb-1.0.2`:
 
 ```python
-python
->>> import usb.core
->>> usb.version_info[0]
+>>> import os, sys
+>>> sys.path.append(os.environ['APPDATA'] + '/inkscape/extensions/silhouette/pyusb')
 ```
 
-This fails on win32/64 with 'module has no attribute 'version info' which then causes Graphtec.py to error even though usb.core is installed.
+If this reports `no usb.core.Device` to you, please help troubleshoot.
 
 ## Features
 
