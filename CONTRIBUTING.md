@@ -29,3 +29,16 @@ internet connection. The version and hash are set in `distribute/win-requirement
 If you run the extension from a clone, install the requirements first: `python3 -m pip install -r requirements.txt`.
 To use a clone with Inkscape's own Python on Windows, run `python distribute/add_pyusb.py .` with another Python instead,
 because `pip` is blocked in Inkscape's Python.
+
+## Inkscape gallery
+
+`make dist` also builds `inkscape-silhouette-gallery_*.zip` for Inkscape's extension manager. To let users find the extension
+there, [upload this file](https://inkscape.org/develop/extensions/) to the gallery on inkscape.org in the category "Extensions",
+and ask for a review. The extension manager only finds reviewed extensions. Mention in the description that:
+
+* Windows needs a USB driver, which the extension manager cannot install. Link to the [Windows instructions](./README.md#windows).
+* Linux may need a udev rule for USB.
+* macOS needs `install_osx.sh` instead.
+
+Do not upload the "Source code" zip from GitHub. It contains `setup.py`, so the extension manager tries to install it with `pip`,
+which fails on Windows.

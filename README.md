@@ -225,6 +225,20 @@ and Inkscape's Python does not have. For a git clone, see [CONTRIBUTING](./CONTR
 "Send to Silhouette" now works with the Python that comes with Inkscape. You do not need to install any Python
 packages, but you must untick "Preview", because Inkscape's Python does not include `matplotlib`.
 
+#### Alternative: install with Inkscape's extension manager
+
+Instead of copying the files, you can let Inkscape's extension manager install them:
+
+* If you copied the extension to an extensions folder before, delete it there first. Otherwise you have it twice.
+* Download the `inkscape-silhouette-gallery_*.zip` file from the Assets section of the latest release:
+  https://github.com/fablabnbg/inkscape-silhouette/releases
+* In Inkscape, open "Extensions" > "Manage Extensions...", go to the tab "Install Packages", and select this zip file
+  with the folder button
+* Restart Inkscape
+
+The extension manager **cannot install the USB driver**. To connect by USB, you still need to do the [Driver](#driver) step once.
+To connect by Bluetooth, you do not need this driver, see [Connecting over Bluetooth](./USERGUIDE.md#connecting-over-bluetooth).
+
 #### Optional: Preview and Multi Action
 
 Preview needs `matplotlib`, and "Silhouette Multi Action" needs `wxPython`. Neither can be installed into
