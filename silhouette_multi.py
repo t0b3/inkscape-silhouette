@@ -43,6 +43,10 @@ def show_log_as_dialog(parent=None):
     multilogfile.close()
     logtext = Path(logname).read_text().strip()
     if logtext:
+        import wx
+        # An error may occur before effect() has created the wx.App, and no
+        # dialog can be shown without one. Keep a reference while it is open.
+        app = wx.GetApp() or wx.App()
         Dialog.info(parent, logtext, caption='Silhouette Multi Log')
 
 class SilhouetteMulti(EffectExtension):
