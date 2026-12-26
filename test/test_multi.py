@@ -3,7 +3,9 @@
 import unittest
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+from unittest import mock
 import difflib
 
 
@@ -27,3 +29,17 @@ class TestMulti(unittest.TestCase):
             print(e)
             self.assertEqual(e.returncode, 0)
             assert False
+
+    def test_02run_command(self):
+        """Commands run on every platform, and arguments with spaces stay whole"""
+        with mock.patch.dict(sys.modules, {"wx": mock.MagicMock()}):
+            import silhouette_multi
+            sys.modules["wx"].ProgressDialog.return_value.WasCancelled.return_value = False
+            multi = silhouette_multi.SilhouetteMulti()
+            with tempfile.TemporaryDirectory(prefix="with space ") as folder:
+                script = Path(folder) / "script.py"
+                script.write_text("import sys; sys.exit(len(sys.argv))")
+                command = [sys.executable, str(script)]
+                command += multi.format_args({"logfile": "my log.txt", "speed": 5})
+                returncode = multi.run_command_with_dialog(command, step=1, total=1)
+        self.assertEqual(returncode, 3)

@@ -144,8 +144,6 @@ class SilhouetteMulti(EffectExtension):
     def effect(self):
         emit_to_log("silhouette_multi.py was called via: "
                     + str(self.saved_argv), self.options.verbose)
-        setattr(self.options, 'unblock_inkscape',
-                not self.options.block_inkscape)
         self.split_objects_by_color()
         emit_to_log("Color keys are " + str(self.objects_by_color.keys()),
                     self.options.verbose)
@@ -168,7 +166,9 @@ class SilhouetteMulti(EffectExtension):
             app.MainLoop()
             # Only now is the log complete: run_multi() closes the frame before
             # it writes the dry-run commands, and showing the log closes the file.
-            if self.options.unblock_inkscape:
+            # Without a fork, as on Windows, the log goes to stderr. Inkscape
+            # shows that itself, and it is not a file that could be read here.
+            if multilogfile is not sys.stderr:
                 show_log_as_dialog()
         else:
             self.color_separation.activate_preset('__LAST__', silent=True)
@@ -187,12 +187,13 @@ class SilhouetteMulti(EffectExtension):
         if isinstance(args, dict):
             args = args.items()
 
-        return " ".join(("--%s=%s" % (k, v) for k, v in args))
+        return ["--%s=%s" % (k, v) for k, v in args]
 
     def id_args(self, nodes):
         return self.format_args(("id", node.get("id")) for node in nodes)
 
     def format_commands(self, actions):
+        """Return one command per action, each as a list of arguments"""
         commands = []
 
         for i in range(0, len(actions)):
@@ -206,16 +207,16 @@ class SilhouetteMulti(EffectExtension):
                 settings["regwidth"] = actions[0][1]["regwidth"]
                 settings["reglength"] = actions[0][1]["reglength"]
 
-            command = '<PYTHON>' if self.options.dry_run else sys.executable
-            command += " sendto_silhouette.py"
+            command = ['<PYTHON>' if self.options.dry_run else sys.executable]
+            command.append("sendto_silhouette.py")
             if self.options.register_once:
                 if i > 0:
-                    command += " --skip_init=True"
+                    command.append("--skip_init=True")
                 elif i < len(actions) - 1:
-                    command += " --skip_reset=True"
-            command += " " + self.format_args(settings)
-            command += " " + self.id_args(self.objects_by_color[color])
-            command += " " + self.svg_copy_file_name
+                    command.append("--skip_reset=True")
+            command += self.format_args(settings)
+            command += self.id_args(self.objects_by_color[color])
+            command.append(self.svg_copy_file_name)
 
             commands.append(command)
 
@@ -230,7 +231,7 @@ class SilhouetteMulti(EffectExtension):
         if self.options.gui:
             self.frame.wrapup()
         if self.options.dry_run:
-            emit_to_log("\n\n".join(commands))
+            emit_to_log("\n\n".join(" ".join(command) for command in commands))
         else:
             self.run_commands_with_dialog(commands)
             os.remove(self.svg_copy_file_name)
@@ -245,14 +246,14 @@ class SilhouetteMulti(EffectExtension):
                 # But we will use the dialog's extended message to reduce
                 # visual clutter
                 Dialog.info(None, "Action failed.",
-                            extended = f"Return code: {returncode}\nCommand: '{command}'")
+                            extended = f"Return code: {returncode}\nCommand: '{' '.join(command)}'")
 
                 sys.exit(1)
 
     def run_command_with_dialog(self, command, step, total):
-        # exec ensures that the shell gets replaced so that we can terminate the
-        # actual python script if the user cancels
-        process = subprocess.Popen("exec " + command, shell=True)
+        # No shell, so that we can terminate the actual python script if the user
+        # cancels, and so that paths with spaces work. This also works on Windows.
+        process = subprocess.Popen(command)
 
         import wx
         dialog = wx.ProgressDialog(style=wx.PD_APP_MODAL|wx.PD_CAN_ABORT|wx.PD_ELAPSED_TIME,
