@@ -209,17 +209,18 @@ To later undo:
 "Send to Silhouette" now works with the Python that comes with Inkscape. You do not need to install any Python
 packages, but you must untick "Preview", because Inkscape's Python does not include `matplotlib`.
 
-#### Optional: Preview
+#### Optional: Preview and Multi Action
 
-`matplotlib` cannot be installed into Inkscape's own Python: `pip` is blocked there (PEP 668), and the
-`matplotlib` packages for Windows do not fit it. To use Preview, let Inkscape use a normal Python instead.
+Preview needs `matplotlib`, and "Silhouette Multi Action" needs `wxPython`. Neither can be installed into
+Inkscape's own Python: `pip` is blocked there (PEP 668), and their packages for Windows do not fit it.
+To use these features, let Inkscape use a normal Python instead.
 Inkscape then uses it for all Python extensions, so other extensions may need more packages there.
 
 * Install Python 3.14 (64-bit) from https://www.python.org/downloads/windows/
 * In a command prompt, install the packages and show where this Python is:
 
   ```bat
-  py -3.14 -m pip install numpy pyusb lxml cssselect tinycss2 matplotlib pillow pyserial scour requests packaging
+  py -3.14 -m pip install numpy pyusb lxml cssselect tinycss2 matplotlib wxPython xmltodict pillow pyserial scour requests packaging
   py -3.14 -c "import sys; print(sys.executable)"
   ```
 
