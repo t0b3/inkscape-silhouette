@@ -15,6 +15,8 @@ url=http://github.com/fablabnbg/$name
 
 ## Modified to work with ubuntu 23.04 and newer which conform to PEP 668 and don't allow modifying the system python install with pip.
 requires="python3-usb, python3-wxgtk4.0, python3-numpy, python3-lxml, python3-xmltodict, python3-cssselect, python3-tinycss2, python3-matplotlib, bash"
+## Optional, only needed for Bluetooth Low Energy. apt installs it by default.
+recommends="python3-bleak"
 
 tmp=../out
 root=$(pwd)/pkgroot
@@ -45,6 +47,7 @@ Priority: optional
 Architecture: all
 Maintainer: Juergen Weigert <juewei@fabmail.org>
 Depends: $requires
+Recommends: $recommends
 Installed-Size: $size
 Homepage: $url
 Description: $summary

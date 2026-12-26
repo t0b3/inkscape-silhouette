@@ -1,7 +1,5 @@
 #!/bin/bash
 
-VENV="$HOME/.local/share/venvs/inkscape"
-
 INK_PY=$(\
       find /Applications/Inkscape.app \
       -type f \

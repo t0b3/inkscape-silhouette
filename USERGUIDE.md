@@ -110,11 +110,13 @@ On Linux the scan uses `bluetoothctl` (BlueZ). Installing PyBluez (`python3 -m p
 
 ### Bluetooth Low Energy (BLE)
 
-BLE is supported through the optional `bleak` package. The macOS installer installs it automatically; on other systems install it into the Python environment used by Inkscape:
+BLE is supported through the optional `bleak` package. The macOS installer installs it automatically; on Ubuntu, Debian and Linux Mint, install it with `apt` (the `.deb` does this by default):
 
 ```sh
-python3 -m pip install bleak
+sudo apt install python3-bleak
 ```
+
+On other systems, install `bleak` into the Python environment used by Inkscape.
 
 BLE does not require Bluetooth Classic pairing. Make sure Bluetooth is enabled and the cutter is powered on and in range.
 

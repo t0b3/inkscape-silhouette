@@ -36,103 +36,62 @@ This extension should work with the following devices:
 
 ## Installation
 
-### Ubuntu 23.04 and newer / Debian
-
-<details>
-<summary>Click for Ubuntu 23.04 and newer steps</summary>
-
-WARNING: SNAP packages may cause issues. We use deb file shown later in this section.
-Install Inkscape and other requirements
-
-```bash
-# Add inkscape dev team's PPA key to APT.
-# This project require minimum of inkscape V1.0+
-# But we want to always keep to latest inkscape version
-sudo add-apt-repository ppa:inkscape.dev/stable
-
-# Install Inkscape
-sudo apt-get update
-sudo apt install inkscape
-
-# Install Inkscape with newer version directly from inkscape dev team
-# even if newer than what Ubuntu's package management team is willing
-# to certify at the moment
-sudo apt-get --with-new-pkgs upgrade inkscape
-```
-
-Install inkscape-silhouette
-
-So now we shall install inkscape-silhouette, so scroll down the latest releases and head to the Assets section of releases and click on the *.deb file. You can then use sudo apt-get install ./*.deb where *.deb is the name of your newly downloaded file. This .deb will `apt install` the required python packages from Ubuntu's apt repository.
-
-    https://github.com/fablabnbg/inkscape-silhouette/releases
-
-</details>
-
-### Ubuntu 22.10 and older
-
-<details>
-<summary>Click for Ubuntu 22.10 and older steps</summary>
-
-WARNING: SNAP packages may cause issues. We use deb file shown later in this section.
-
-#### Install Inkscape and other requirements
-
-```bash
-# Add inkscape dev team's PPA key to APT.
-# This project require minimum of inkscape V1.0+
-# But we want to always keep to latest inkscape version
-sudo add-apt-repository ppa:inkscape.dev/stable
-
-# Install Inkscape
-sudo apt-get update
-sudo apt install inkscape
-
-# Install Inkscape with newer version directly from inkscape dev team
-# even if newer than what Ubuntu's package management team is willing
-# to certify at the moment
-sudo apt-get --with-new-pkgs upgrade inkscape
-
-# Install requirements for usb support
-sudo apt-get install python3-usb
-
-# Install requirements for Silhouette Multiple Actions
-sudo apt install python3-wxgtk4.0
-
-# Install all requirements from python package manager
-sudo apt-get install python3-pip
-python3 -m pip install -U pip
-python3 -m pip install -r requirements.txt
-```
-
-#### Install inkscape-silhouette
-
-From here, you should have all the required python packages and inkscape version.
-So now we shall install inkscape-silhouette, so scroll down the latest releases and head to the Assets section of releases and click on the *.deb file. You can then use `sudo apt-get install ./*.deb` where `*.deb` is the name of your newly downloaded file.
-
-* https://github.com/fablabnbg/inkscape-silhouette/releases
-
-</details>
-
-### Other Debian based Linux
+### Ubuntu 24.04, Debian 12, Linux Mint 22 and newer
 
 <details>
 <summary>Click to get steps</summary>
 
-* Download https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip
-* Unzip the archive into a directory (which will be called inkscape-silhouette-main by default)
-* In a terminal, change into that directory
-* Execute `make install-local` to install just in your user account, or (if you have permissions) `sudo make install`
-to install for all users
+WARNING: the Inkscape SNAP package may cause issues. Use the apt package as shown here.
 
-* `sudo apt-get install python3-usb` if you have permissions, otherwise `python3 -m pip install usb`
-* restart inkscape, check that you see new menu entries "Extensions -> Export -> Send to Silhouette"
+#### Install Inkscape
+
+This extension needs Inkscape 1.0 or newer. On Ubuntu and Linux Mint, the Inkscape team's PPA has the latest version:
+
+```bash
+sudo add-apt-repository ppa:inkscape.dev/stable   # not on Debian
+sudo apt update
+sudo apt install inkscape
+```
+
+#### Install inkscape-silhouette
+
+Download the `*.deb` file from the Assets section of the latest release:
+https://github.com/fablabnbg/inkscape-silhouette/releases
+
+Then install it with `apt`, which also installs the required python packages:
+
+```bash
+sudo apt install ./inkscape-silhouette_*.deb
+```
+
+You do not need `pip` or a virtual environment. (`dpkg -i` does not install the required packages. If you used it, run `sudo apt install -f` afterwards.)
+
+</details>
+
+### Ubuntu / Debian / Linux Mint from source
+
+<details>
+<summary>Click to get steps</summary>
+
+```bash
+# Tools for the install, and the python packages the extension needs
+sudo apt install git make gettext python3-usb python3-wxgtk4.0 python3-numpy python3-lxml \
+  python3-xmltodict python3-cssselect python3-tinycss2 python3-matplotlib
+
+git clone https://github.com/fablabnbg/inkscape-silhouette.git
+cd inkscape-silhouette
+sudo make install     # for all users
+# or: make install-local   # just for your user account
+```
+
+Restart inkscape, check that you see new menu entries "Extensions -> Export -> Send to Silhouette"
 and " ... -> Silhouette Multi Action".
 
 </details>
 
 ### openSUSE
 
-* Same as Debian-based, except install the usb package with `sudo zypper in python3-usb`
+* Same as "Ubuntu / Debian / Linux Mint from source", except install the usb package with `sudo zypper in python3-usb`
 
 ### Arch Linux
 
@@ -239,21 +198,42 @@ To later undo:
 * Select driver `WinUsb` which will undo the prior change.
 * Click replace driver
 
-#### Python adapter
-
-* Inkscape usually comes with a Version of Python; ensure that feature under `Program Files/Python` is ticked upon installation or change/add features accordingly
-* Install pip (a package manager for python):
-  * Download `get-pip.py` from https://bootstrap.pypa.io/get-pip.py and copy to the `bin` directory, e.g. `C:\Program Files\Inkscape\bin`
-  * Open command line and navigate to the same directory, then enter `.\python.exe '.\get-pip.py'`
-* Install pyusb:
-  * Still in command line enter `.\python.exe -m pip install pyusb`
-
 #### Silhouette inkscape extension itself
 
-* Download https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip
-* Open the downloaded file and select the following five items: `silhouette`, `sendto_silhouette.inx`, `sendto_silhouette.py`, `silhouette_multi.inx`, `silhouette_multi.py`
-* Extract them to your `share\inkscape\extensions` directory, e.g. `C:\Program Files\Inkscape\share\inkscape\extensions`
+* Download the `inkscape-silhouette-winpackage_*.zip` file from the Assets section of the latest release:
+  https://github.com/fablabnbg/inkscape-silhouette/releases
+* Copy the contents of the folder `inkscape-silhouette` in this zip to `%APPDATA%\inkscape\extensions`
+  (for your user only), or to `C:\Program Files\Inkscape\share\inkscape\extensions` (for all users)
 * Restart inkscape
+
+"Send to Silhouette" now works with the Python that comes with Inkscape. You do not need to install any Python
+packages, but you must untick "Preview", because Inkscape's Python does not include `matplotlib`.
+
+#### Optional: Preview
+
+`matplotlib` cannot be installed into Inkscape's own Python: `pip` is blocked there (PEP 668), and the
+`matplotlib` packages for Windows do not fit it. To use Preview, let Inkscape use a normal Python instead.
+Inkscape then uses it for all Python extensions, so other extensions may need more packages there.
+
+* Install Python 3.14 (64-bit) from https://www.python.org/downloads/windows/
+* In a command prompt, install the packages and show where this Python is:
+
+  ```bat
+  py -3.14 -m pip install numpy pyusb lxml cssselect tinycss2 matplotlib pillow pyserial scour requests packaging
+  py -3.14 -c "import sys; print(sys.executable)"
+  ```
+
+* Close all Inkscape windows
+* Open `%APPDATA%\inkscape\preferences.xml` in a text editor, find `id="extensions"` and add this line below it.
+  Use the path shown by the second command, with `pythonw.exe` instead of `python.exe`:
+
+  ```xml
+  python-interpreter="C:\path\to\pythonw.exe"
+  ```
+
+* Start inkscape
+
+To undo this, close Inkscape and remove the line again.
 
 </details>
 

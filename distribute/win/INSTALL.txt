@@ -14,6 +14,6 @@ Extension:
 6. Restart Inkscape. The extension is under "Extensions" > "Export" > "Send to Silhouette".
 
 Preview needs matplotlib, which the Python bundled with Inkscape does not include.
-Untick "Preview" in the extension's dialog, or install matplotlib.
+Untick "Preview" in the extension's dialog, or follow "Optional: Preview" in the README to install matplotlib.
 
 See https://github.com/fablabnbg/inkscape-silhouette#windows for details.
