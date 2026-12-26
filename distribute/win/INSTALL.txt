@@ -1,5 +1,7 @@
 Installing inkscape-silhouette on Windows
 
+You need Inkscape 1.3.2 or newer. Older versions come with a Python version that is no longer maintained.
+
 Driver (with the cutter plugged in to USB):
 1. Run zadig-2.4.exe from this zip, or a newer version from https://zadig.akeo.ie/
 2. Select "Options" > "List all devices"

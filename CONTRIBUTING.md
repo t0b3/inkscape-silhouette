@@ -15,6 +15,11 @@ Use `make help` to find all makefile commands you can use as a developer
  - **mo**: Compile transations for different human languages into binary .mo file for internationalisation and localisation purposes. (e.g. ./po/de.po)
  - **test**: run local test (Must have umockdev installed)
 
+## Supported Python versions
+
+Only [maintained Python versions](https://endoflife.date/python) are supported. When this changes, update the list in the
+[README](./README.md#python-versions) and the versions in `.github/workflows/run-tests.yml`.
+
 ## Python packages in the Windows package
 
 The Python that comes with Inkscape for Windows has no `pyusb`, so `distribute/add_pyusb.py` downloads it with `pip` and adds

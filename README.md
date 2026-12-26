@@ -36,6 +36,16 @@ This extension should work with the following devices:
 
 ## Installation
 
+### Python versions
+
+Only [Python versions that are still maintained](https://endoflife.date/python) are supported. In December 2026, these are
+Python 3.11 to 3.15. Other versions may work, but problems with them will not be fixed.
+
+Inkscape for Windows and macOS comes with its own Python, so there the Inkscape version decides:
+
+* Windows: use Inkscape 1.3.2 or newer. With Inkscape 1.1 or older, the extension does not start.
+* macOS: Inkscape 1.4.4 still comes with Python 3.10, which is no longer maintained. The extension works with it for now.
+
 ### Ubuntu 24.04, Debian 12, Linux Mint 22 and newer
 
 <details>
