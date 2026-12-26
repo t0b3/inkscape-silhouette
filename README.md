@@ -158,16 +158,19 @@ If it doesn't, add Inkscape manually under **System Settings → Privacy & Secur
 <details>
 <summary>Click to get steps</summary>
 
-Note the recipe here specifies `py39-libusb1`. In case this is out of date, you need to choose
-the usb package appropriate to the version of python that runs by default as `python3`.
+```shell
+# Inkscape, the tools for the install, and the python packages the extension needs.
+# The names with a "/" select the package for FreeBSD's default python version.
+sudo pkg install inkscape python3 gettext-tools devel/py-pyusb math/py-matplotlib
+# Only for "Silhouette Multi Action":
+sudo pkg install devel/py-xmltodict x11-toolkits/py-wxpython
 
-```
-sudo pkg install inkscape py39-libusb1
 cd /tmp
-wget -c "https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip"
+fetch -o main.zip https://github.com/fablabnbg/inkscape-silhouette/archive/main.zip
 unzip main.zip
 cd inkscape-silhouette-main
-sudo make install   # OR: make install-local  # latter installs only for this user
+make install-local   # just for your user account
+# or: sudo make install PREFIX=/usr/local   # for all users
 ```
 
 </details>
